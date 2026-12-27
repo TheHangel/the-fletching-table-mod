@@ -3,8 +3,8 @@ package dev.hangel.thefletchingtablemod.screen;
 import dev.hangel.thefletchingtablemod.Constants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.data.AtlasIds;
@@ -22,8 +22,8 @@ public class FletchingTableBlockScreen extends AbstractContainerScreen<@NotNull 
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        super.extractBackground(context, mouseX, mouseY, delta);
+    public void extractBackground(GuiGraphicsExtractor context) {
+        super.extractBackground(context);
 
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
@@ -31,7 +31,7 @@ public class FletchingTableBlockScreen extends AbstractContainerScreen<@NotNull 
         Minecraft client = Minecraft.getInstance();
         TextureAtlas atlas = client.getAtlasManager().getAtlasOrThrow(AtlasIds.ITEMS);
 
-        context.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE, x, y, 0.0F, 0.0F, imageWidth, imageHeight, 256, 256);
+        context.blit(GuiPipeline.TEXTURED, GUI_TEXTURE, x, y, 0.0F, 0.0F, imageWidth, imageHeight, 256, 256);
 
         TextureAtlasSprite arrowSprite = atlas.getSprite(Identifier.parse("item/arrow"));
         TextureAtlasSprite potionSprite = atlas.getSprite(Identifier.parse("item/potion"));
@@ -41,7 +41,7 @@ public class FletchingTableBlockScreen extends AbstractContainerScreen<@NotNull 
         TextureAtlasSprite tippedArrowSpriteHead = atlas.getSprite(Identifier.parse("item/tipped_arrow_head"));
 
         if (this.menu.getSlot(0).getItem().isEmpty()) {
-            context.blitSprite(RenderPipelines.GUI_TEXTURED, arrowSprite, x + 25, y + 34, 16, 16, 0xFF000000);
+            context.blitSprite(GuiPipeline.TEXTURED, arrowSprite, x + 25, y + 34, 16, 16, 0xFF000000);
         }
 
         long time = client.level != null ? client.level.getGameTime() : 0;
@@ -57,12 +57,12 @@ public class FletchingTableBlockScreen extends AbstractContainerScreen<@NotNull 
         }
 
         if (this.menu.getSlot(1).getItem().isEmpty()) {
-            context.blitSprite(RenderPipelines.GUI_TEXTURED, current, x + 78, y + 34, 16, 16, 0xFF000000);
+            context.blitSprite(GuiPipeline.TEXTURED, current, x + 78, y + 34, 16, 16, 0xFF000000);
         }
 
         if (this.menu.getSlot(2).getItem().isEmpty()) {
-            context.blitSprite(RenderPipelines.GUI_TEXTURED, tippedArrowSpriteBase, x + 132, y + 34, 16, 16, 0xFF000000);
-            context.blitSprite(RenderPipelines.GUI_TEXTURED, tippedArrowSpriteHead, x + 132, y + 34, 16, 16, 0xFF000000);
+            context.blitSprite(GuiPipeline.TEXTURED, tippedArrowSpriteBase, x + 132, y + 34, 16, 16, 0xFF000000);
+            context.blitSprite(GuiPipeline.TEXTURED, tippedArrowSpriteHead, x + 132, y + 34, 16, 16, 0xFF000000);
         }
     }
 }

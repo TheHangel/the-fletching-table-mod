@@ -2,17 +2,22 @@ package dev.hangel.thefletchingtablemod;
 
 import dev.hangel.thefletchingtablemod.screen.FletchingTableBlockScreen;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 
-@EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)
+@Mod(value = Constants.MOD_ID, dist = Dist.CLIENT)
 public class TheFletchingTableModNeoForgeClient {
 
-    @SubscribeEvent
-    public static void registerScreens(RegisterMenuScreensEvent event) {
-        event.register(
-                TheFletchingTableModNeoForge.FLETCHING_TABLE_MENU.get(),
-                FletchingTableBlockScreen::new);
+    // 26.4: menu screens live in a client registry (RegisterMenuScreensEvent was removed).
+    private static final DependentDeferredRegister.MenuScreen MENU_SCREENS =
+            DependentDeferredRegister.createMenuScreens(Constants.MOD_ID);
+
+    static {
+        MENU_SCREENS.registerScreen(TheFletchingTableModNeoForge.FLETCHING_TABLE_MENU, FletchingTableBlockScreen::new);
+    }
+
+    public TheFletchingTableModNeoForgeClient(IEventBus modEventBus) {
+        MENU_SCREENS.register(modEventBus);
     }
 }

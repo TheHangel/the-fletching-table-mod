@@ -12,13 +12,12 @@ dependencies {
     // JEI (NeoForge) - compiles the shared common JEI classes and provides runtime integration.
     implementation "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 
-    // REI (NeoForge) - OPTIONAL at runtime. The NeoForge build requires MC >=26.1.2, so it is only
-    // present when the user runs a recent enough version; the @REIPluginClient class loads only then.
+    // REI (NeoForge) - OPTIONAL at runtime: the @REIPluginClient class only loads when REI is present.
     // compileOnly to compile the shared common REI classes + the @REIPluginClient entry; runtimeOnly to
     // actually exercise it in the dev client.
     compileOnly "me.shedaniel:RoughlyEnoughItems-api:${rei_version}"
     compileOnly "me.shedaniel:RoughlyEnoughItems-neoforge:${rei_version}"
-    // runtimeOnly "me.shedaniel:RoughlyEnoughItems-neoforge:${rei_version}" // re-enable when REI ships for 26.3 (would crash on 26.3)
+    runtimeOnly "me.shedaniel:RoughlyEnoughItems-neoforge:${rei_version}"
 }
 
 neoForge {
