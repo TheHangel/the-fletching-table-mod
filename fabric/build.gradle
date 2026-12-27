@@ -16,11 +16,9 @@ dependencies {
     // JEI (Fabric) - compiles the shared common JEI classes and provides runtime integration.
     implementation "mezz.jei:jei-${minecraft_version}-fabric:${jei_version}"
 
-    // REI: no 26.3 build exists yet. Keep the API on the compile classpath so the shared REI
-    // classes still compile (they stay dormant at runtime until REI ships for 26.3), but do NOT
-    // add the full REI mod at runtime — the 26.1 build would crash on 26.3.
+    // REI (Fabric) - optional: API to compile the shared REI classes, full mod in the dev client.
     compileOnly "me.shedaniel:RoughlyEnoughItems-api:${rei_version}"
-    // runtimeOnly "me.shedaniel:RoughlyEnoughItems-fabric:${rei_version}" // re-enable when REI ships for 26.3
+    runtimeOnly "me.shedaniel:RoughlyEnoughItems-fabric:${rei_version}"
 }
 
 loom {

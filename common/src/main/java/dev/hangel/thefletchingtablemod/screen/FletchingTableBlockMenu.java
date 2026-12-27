@@ -46,21 +46,21 @@ public class FletchingTableBlockMenu extends AbstractContainerMenu {
             }
         };
 
-        this.addSlot(new Slot(this.inventory, ARROW_SLOT, 25, 34) {
+        this.addSlot(new Slot(this.inventory, ARROW_SLOT, 25, 34, Slot.Section.INPUT) {
             @Override
             public boolean mayPlace(@NotNull ItemStack stack) {
                 return isArrowInput(stack);
             }
         });
 
-        this.addSlot(new Slot(this.inventory, POTION_SLOT, 78, 34) {
+        this.addSlot(new Slot(this.inventory, POTION_SLOT, 78, 34, Slot.Section.SECOND_INPUT) {
             @Override
             public boolean mayPlace(@NotNull ItemStack stack) {
                 return isPotionInput(stack);
             }
         });
 
-        this.addSlot(new Slot(this.inventory, TIPPED_ARROW_SLOT, 132, 34) {
+        this.addSlot(new Slot(this.inventory, TIPPED_ARROW_SLOT, 132, 34, Slot.Section.RESULT) {
             @Override
             public boolean mayPlace(@NotNull ItemStack stack) {
                 return false;
@@ -219,14 +219,14 @@ public class FletchingTableBlockMenu extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory playerInventory) {
         for (int i = 0; i < 3; ++i) {
             for (int l = 0; l < 9; ++l) {
-                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18));
+                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18, Slot.Section.INVENTORY));
             }
         }
     }
 
     private void addPlayerHotbar(Inventory playerInventory) {
         for (int i = 0; i < 9; ++i) {
-            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142));
+            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142, Slot.Section.HOTBAR));
         }
     }
 
